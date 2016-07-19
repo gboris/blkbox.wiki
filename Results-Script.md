@@ -6,9 +6,9 @@ library(tidyr)
 library(pheatmap)
 library(RColorBrewer)
 # Read in files --------------------------------------------------------------------
-feature_benchmarks = readRDS(file = "../feature_benchmarks.rds")
-time_benchmarks = readRDS(file = "../time_benchmarks.rds")
-performance_benchmarks = readRDS(file = "../performance_benchmarks.rds")
+feature_benchmarks = readRDS(file = "./feature_benchmarks.rds")
+time_benchmarks = readRDS(file = "./time_benchmarks.rds")
+performance_benchmarks = readRDS(file = "./performance_benchmarks.rds")
 # Feature Benchmarks -----------------------------------------------------------------------
 # IMPORTANT NOTE - features are chosen by the FS algorithm but a model is then created at the
 # next step for each algorithm with those features. Feature tables extracts THAT information
