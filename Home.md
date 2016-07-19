@@ -3,6 +3,8 @@ Useful Scripts:
   library(plyr)
   library(dplyr)
   library(tidyr)
+  library(lubridate)
+
   # Time Benchmarks -----------------------------------------------------------------
 
   dataset.names = c("BEE")
@@ -18,7 +20,7 @@ Useful Scripts:
   benchmarks = plyr::dlply(grid, .(id), .fun = function(x){
     temp = try(readRDS(file = paste0(directory,"/",x$id,".rds")))
     if(class(temp) != "try-error"){
-      temp = unlist(as.numeric(temp$benchmarks$time))
+      temp = as.numeric(seconds(temp$benchmarks$time))
     }
   }, .progress = "text")
 
