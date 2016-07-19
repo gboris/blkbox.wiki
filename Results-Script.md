@@ -80,6 +80,7 @@ ggplot(data = performance_benchmarks2) +
   geom_point(aes(x = cutoff, y = AUROC, group = Algorithm, color = Algorithm)) +
   geom_line(aes(x = cutoff, y = AUROC, group = Algorithm, color = Algorithm)) +
   geom_ribbon(aes(ymax = upper, ymin = lower, x = cutoff, fill = Algorithm), alpha = 0.4) +
+  geom_hline(yintercept = 0.713,  colour = "red") +
   facet_grid(Algorithm ~ fs_algorithm) +
   scale_x_continuous(breaks = seq(0, 1, 0.2)) +
   theme_bw() +
