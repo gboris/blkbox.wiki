@@ -20,7 +20,7 @@ Useful Scripts:
   benchmarks = plyr::dlply(grid, .(id), .fun = function(x){
     temp = try(readRDS(file = paste0(directory,"/",x$id,".rds")))
     if(class(temp) != "try-error"){
-      temp = as.numeric(seconds(temp$benchmarks$time))
+      temp = as.numeric(temp$benchmarks$time, units = "mins")
     }
   }, .progress = "text")
 
